@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap');
+
+.glass-clock {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    box-shadow: 2px 4px 8px rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 5px;
+    text-align: center;
+    color: #ffffff;
+    font-family: Orbitron, sans-serif;
+    z-index: 10; /* Mantenemos el z-index más bajo que los controles */
+    width: 500px; /* Ancho fijo */
+    min-height: 50px; /* Altura mínima fija */
+}
+
+.glass-clock .dateDay {
+    display: flex;
+    justify-content: center; /* Centrar el contenido */
+    gap: 15px;
+    font-size: 14px; /* Tamaño de fuente fijo */
+}
+
+.glass-clock .time {
+    font-size: 60px; /* Tamaño de fuente más pequeño y fijo */
+    letter-spacing: 2px;
+    font-weight: 600;
+    min-height: 48px; /* Altura fija para la línea del tiempo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.glass-clock .date,
+.glass-clock .day {
+    font-size: 20px; /* Tamaño de fuente fijo */
+    margin-top: 2px;
+    white-space: nowrap; /* Evita saltos de línea */
+}
