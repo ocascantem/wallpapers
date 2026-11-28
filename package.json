@@ -14,7 +14,6 @@
     "@aws-sdk/lib-storage": "^3.824.0",
     "bootstrap": "^5.3.6",
     "bootstrap-icons": "^1.13.1",
-    "firebase": "^11.8.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-dropzone": "^14.3.8",

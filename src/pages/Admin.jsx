@@ -13,7 +13,7 @@ import {
   updateClockPosition, // Add this import
   updateVideoCategory, // Assuming this function exists for category updates
   // deleteAllVideos, // Assuming this function exists if you plan to use it
-} from '../firebase/videoService';
+} from '../services/videoService';
 
 function Admin() {
   const [file, setFile] = useState(null);

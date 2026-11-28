@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { getVideos, getVideoSettings, VIDEO_CATEGORIES } from '../firebase/videoService';
+import { getVideos, getVideoSettings, VIDEO_CATEGORIES } from '../services/videoService';
 import GlassClock from './GlassClock';
 import '../css/VideoPlayer.css';
 
