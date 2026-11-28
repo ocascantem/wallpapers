@@ -382,7 +382,7 @@ function VideoPlayer() {
           >
             {categories.map(category => (
               <option key={category.id} value={category.id}>
-                {category.icon} {categories.length > 3 ? '' : category.name}
+                {category.icon}
               </option>
             ))}
           </select>
@@ -413,7 +413,7 @@ function VideoPlayer() {
           >
             {categories.map(category => (
               <option key={category.id} value={category.id}>
-                {category.icon} {categories.length > 3 ? '' : category.name}
+                {category.icon}
               </option>
             ))}
           </select>
@@ -533,7 +533,7 @@ function VideoPlayer() {
         >
           {categories.map(category => (
             <option key={category.id} value={category.id}>
-              {category.icon} {categories.length > 3 ? '' : category.name} {/* Show name if few categories */}
+              {category.icon}
             </option>
           ))}
         </select>
