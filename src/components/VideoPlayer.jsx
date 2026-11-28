@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { getVideos, getVideoSettings, VIDEO_CATEGORIES } from '../services/videoService';
+import { getVideos, getVideoSettings, updateClockPosition, VIDEO_CATEGORIES, CLOCK_POSITIONS } from '../services/videoService';
+import { FaArrowsAlt } from 'react-icons/fa';
 import GlassClock from './GlassClock';
 import '../css/VideoPlayer.css';
 
@@ -21,6 +22,7 @@ function VideoPlayer() {
   const intervalRef = useRef(null); // Ref for the auto-change interval ID
   const fadeTimeoutRef = useRef(null); // Ref for the fade transition timer
   const longPressTimeoutRef = useRef(null); // Ref for the long press timer
+  const prevSigRef = useRef(''); // firma de ids de filteredVideos: evita reshuffle cuando solo cambia metadata
 
   // Helper function to shuffle an array (Fisher-Yates algorithm)
   const shuffleArray = useCallback((array) => {
@@ -85,6 +87,17 @@ function VideoPlayer() {
 
   // Shuffle filtered videos whenever the filtered list changes or videos are initially loaded
   useEffect(() => {
+    const sig = filteredVideos.map(v => v.id).join(',');
+    // Si solo cambió metadata (p. ej. clockPosition desde el botón "Mover reloj"),
+    // sincroniza sin reshuffle para no saltar de vídeo.
+    if (sig === prevSigRef.current) {
+      setShuffledVideos(prev => prev.map(v => {
+        const upd = filteredVideos.find(f => f.id === v.id);
+        return upd ? { ...v, clockPosition: upd.clockPosition } : v;
+      }));
+      return;
+    }
+    prevSigRef.current = sig;
     if (filteredVideos.length > 0) {
       // console.log('Shuffling filtered videos. Count:', filteredVideos.length);
       const newShuffledList = shuffleArray(filteredVideos);
@@ -228,6 +241,22 @@ function VideoPlayer() {
     }
     // setIsLoading(false) will be handled by video load events or shuffle effect
   }, [shuffleArray]); // Added shuffleArray for completeness, though it's stable
+
+  // Cicla la posición del reloj del vídeo actual (↗ → ↑ → ↖ → ↘ → ↓ → ↙ → ↗) y la guarda en el API
+  const moveClock = useCallback(async () => {
+    if (!currentVideo) return;
+    const idx = CLOCK_POSITIONS.findIndex(p => p.id === (currentVideo.clockPosition || 'top-right'));
+    const next = CLOCK_POSITIONS[(idx + 1) % CLOCK_POSITIONS.length].id;
+    const updatedVideos = videos.map(v => v.id === currentVideo.id ? { ...v, clockPosition: next } : v);
+    setVideos(updatedVideos);
+    setShuffledVideos(prev => prev.map(v => v.id === currentVideo.id ? { ...v, clockPosition: next } : v));
+    localStorage.setItem('cachedVideos', JSON.stringify(updatedVideos));
+    try {
+      await updateClockPosition(currentVideo.id, next);
+    } catch (error) {
+      console.error('Error guardando posición del reloj:', error);
+    }
+  }, [currentVideo, videos]);
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -543,6 +572,14 @@ function VideoPlayer() {
           title={isFullscreen ? 'Salir de Pantalla Completa' : 'Pantalla Completa'}
         >
           {isFullscreen ? '⊡' : '⛶'}
+        </button>
+        <button
+          className="btn btn-light btn-sm control-btn"
+          onClick={moveClock}
+          disabled={!currentVideo}
+          title="Mover reloj a la siguiente posición (se guarda para este vídeo)"
+        >
+          <FaArrowsAlt />
         </button>
         <button
           className="btn btn-light btn-sm control-btn"
