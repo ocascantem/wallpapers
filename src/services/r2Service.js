@@ -4,6 +4,7 @@ import { R2_CONFIG } from '../config/r2Config';
 const s3Client = new S3Client({
   region: 'auto',
   endpoint: `https://${R2_CONFIG.accountId}.r2.cloudflarestorage.com`,
+  forcePathStyle: true, // R2 solo soporta path-style (el cert TLS no cubre bucket como subdominio)
   credentials: {
     accessKeyId: R2_CONFIG.accessKeyId,
     secretAccessKey: R2_CONFIG.secretAccessKey,

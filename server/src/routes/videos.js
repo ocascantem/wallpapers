@@ -13,10 +13,11 @@ router.get('/', (_req, res) => {
 });
 
 router.post('/', (req, res) => {
-  const { name, filename, url, category, clockPosition } = req.body || {};
+  const { name, filename, url, category, clockPosition, createdAt } = req.body || {};
   if (!filename) {
     return res.status(400).json({ error: 'filename es obligatorio.' });
   }
+  const parsedDate = createdAt ? new Date(createdAt) : new Date();
   const video = {
     id: crypto.randomUUID(),
     name: name || filename,
@@ -24,7 +25,7 @@ router.post('/', (req, res) => {
     url: url || null,
     category: category || 'anime',
     clockPosition: clockPosition || 'top-right',
-    createdAt: new Date().toISOString()
+    createdAt: (isNaN(parsedDate.getTime()) ? new Date() : parsedDate).toISOString()
   };
   const db = readDb();
   db.videos.push(video);
