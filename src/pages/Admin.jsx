@@ -741,9 +741,10 @@ function Admin() {
                           <td>
                             <select
                               className="form-select form-select-sm"
-                              value={video.category || 'anime'} // Default to 'anime' if undefined
+                              value={video.category || 'all'} // 'all' = sin clasificar
                               onChange={(e) => handleCategoryChange(video.id, e.target.value)}
                             >
+                              <option value="all">🗂️ Sin categoría</option>
                               {VIDEO_CATEGORIES.filter(cat => cat.id !== 'all').map(category => (
                                 <option key={category.id} value={category.id}>
                                   {category.icon} {category.name}
