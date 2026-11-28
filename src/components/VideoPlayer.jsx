@@ -41,21 +41,15 @@ function VideoPlayer() {
         // console.log('Fetched videos:', videoList);
 
         if (videoList.length === 0) {
-          // console.warn('No videos returned from Firestore');
           setVideos([]);
-          setCategories(VIDEO_CATEGORIES.filter(cat => cat.id === 'all')); // Show 'all' category
+          setCategories(VIDEO_CATEGORIES);
           setShuffledVideos([]);
           return;
         }
 
         localStorage.setItem('cachedVideos', JSON.stringify(videoList));
         setVideos(videoList);
-
-        const existingCategories = [...new Set(videoList.map(v => v.category))].filter(Boolean);
-        const availableCategories = VIDEO_CATEGORIES.filter(cat =>
-          cat.id === 'all' || existingCategories.includes(cat.id)
-        );
-        setCategories(availableCategories);
+        setCategories(VIDEO_CATEGORIES); // Mostrar siempre todas las categorías
 
       } catch (error) {
         console.error('Error in fetchVideosAndCategories:', error);
@@ -64,20 +58,16 @@ function VideoPlayer() {
           try {
             const parsed = JSON.parse(cachedData);
             setVideos(parsed);
-            const existingCategories = [...new Set(parsed.map(v => v.category))].filter(Boolean);
-            const availableCategories = VIDEO_CATEGORIES.filter(cat =>
-              cat.id === 'all' || existingCategories.includes(cat.id)
-            );
-            setCategories(availableCategories);
+            setCategories(VIDEO_CATEGORIES);
           } catch (parseError) {
             console.error('Error parsing cached videos:', parseError);
             setVideos([]);
-            setCategories(VIDEO_CATEGORIES.filter(cat => cat.id === 'all'));
+            setCategories(VIDEO_CATEGORIES);
             setShuffledVideos([]);
           }
         } else {
           setVideos([]);
-          setCategories(VIDEO_CATEGORIES.filter(cat => cat.id === 'all'));
+          setCategories(VIDEO_CATEGORIES);
           setShuffledVideos([]);
         }
       } finally {
